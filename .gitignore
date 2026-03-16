@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+src-tauri/target/
+src-tauri/gen/
+*.log
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tauri
+*.lock
+
+# Python (nexus-bridge)
+nexus-bridge/__pycache__/
+nexus-bridge/bridge/__pycache__/
+nexus-bridge/*.egg-info/
+nexus-bridge/dist/
+nexus-bridge/build/
+nexus-bridge/.venv/
+*.pyc
+*.pyo
+
+# Test artifacts
+coverage/
+.nyc_output/

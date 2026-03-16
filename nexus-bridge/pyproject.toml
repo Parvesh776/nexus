@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nexus-bridge"
+version = "0.1.0"
+description = "NexusBridge — HTTP gateway for stdio MCP servers"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Nexus Contributors" }
+]
+keywords = ["mcp", "model-context-protocol", "llm", "ai", "tools", "bridge"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Framework :: FastAPI",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: System :: Networking",
+]
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+]
+
+[project.scripts]
+nexus-bridge = "bridge.main:main"
+
+[project.urls]
+Homepage = "https://github.com/nexus-app/nexus"
+Documentation = "https://github.com/nexus-app/nexus/tree/main/docs"
+Repository = "https://github.com/nexus-app/nexus.git"
+Issues = "https://github.com/nexus-app/nexus/issues"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/bridge",
+    "/README.md",
+    "/LICENSE",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["bridge"]
